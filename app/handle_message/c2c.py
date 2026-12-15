@@ -9,12 +9,16 @@ async def handle_c2c(app: FastAPI, data: dict):
     user_openid = data.get("author").get("user_openid")
     user_name = data.get("author").get("username")
     attachments = data.get("attachments")
-    content = data.get("content")
+    content: str = data.get("content") or ""
 
     http_x = app.state.client
     agent = app.state.agent
+    extra = f"""
+    消息备注： 用户唯一标识user_openid: {user_openid}\n
+    消息发送时间： {time}\n
+    """
     response = await agent.ainvoke(
-        {"messages": [HumanMessage(content)]},
+        {"messages": [HumanMessage(content+extra)]},
         config={"configurable": {"thread_id": user_openid}}
     )
     reply_text = response["messages"][-1].content

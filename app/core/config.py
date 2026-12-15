@@ -54,12 +54,16 @@ class DBSettings(EnvSettings):
                 path=self.name,
             ).encoded_string()
 
+class ToolsSettings(EnvSettings):
+    tavily_api_key: str = Field(alias="TAVILY_API_KEY")
+
 
 class Settings(BaseSettings):
     app: AppSettings = Field(default_factory=AppSettings)
     llm: LLMSettings = Field(default_factory=LLMSettings)
     qq: QQSettings = Field(default_factory=QQSettings)
     db: DBSettings = Field(default_factory=DBSettings)
+    tools: ToolsSettings = Field(default_factory=ToolsSettings)
 
 
 settings = Settings()
