@@ -7,6 +7,7 @@ from app.core.websocket import run_ws
 from app.agent.agent import create_qq_agent
 from app.infra.checkpoint import init_checkpoint,close_checkpoint
 from app.infra.database import init_db, close_db
+from app.infra.sqlite import init_sqlite
 import httpx
 import asyncio
 
@@ -25,6 +26,7 @@ async def lifespan(app: FastAPI):
         app.state.checkpointer = await init_checkpoint()
         app.state.agent = await create_qq_agent(app.state.checkpointer)
         await init_db()
+        await init_sqlite()
         asyncio.create_task(run_ws(app))
         asyncio.create_task(Basic(app).backgroud_polling())
         asyncio.create_task(Basic(app).replace_accession_token())

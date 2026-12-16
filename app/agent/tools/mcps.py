@@ -12,7 +12,12 @@ client = MultiServerMCPClient(
             "env": {
               "TAVILY_API_KEY": settings.tools.tavily_api_key
             }
-          }
+          },
+        "mcp-email-server": {
+            "transport": "stdio",
+            "command": "uvx",
+            "args": ["mcp-email-server@latest", "stdio"]
+            }
     }
 )
 
